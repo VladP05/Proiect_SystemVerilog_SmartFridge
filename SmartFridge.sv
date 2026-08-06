@@ -1,4 +1,7 @@
-module SmartFridge (
+module SmartFridge #(
+    parameter int HOLD_LIMIT        = 300000000,
+    parameter int INACTIVITY_LIMIT  = 3000000000
+)(
     input   logic           clk_i, //100MHz = 10ns
     input   logic           rstn_i,
     input   logic           btn_up_i,
@@ -6,11 +9,12 @@ module SmartFridge (
     input   logic           btn_mode_i,
     input   logic           btn_water_i,
     input   logic           btn_lock_i,
-    input   logic           custom_btn_fridge,
-    input   logic           custom_btn_freezer,
+    input   logic           custom_btn_fridge_i,
+    input   logic           custom_btn_freezer_i,
 
-    output  logic   [7:0]   fridge_temp,
-    output  logic   [7:0]   freezer_temp         
+    output  logic   [7:0]   fridge_temp_o,
+    output  logic   [7:0]   freezer_temp_o,
+    output  logic           water_o       
 );
 
     localparam MODE_STANDARD        = 2'b00;
@@ -23,8 +27,10 @@ module SmartFridge (
     logic       [7:0]       custom_freezer_temp;
     logic                   locked;
     logic       [28:0]      hold_counter; //pt locked = 1
-    logic       [31:0]      inactivity_counter; // pt lock = 0;
+    logic       [31:0]      inactivity_counter; // pt locked = 0;
     logic                   any_btn;
+
+
 
     always_ff @(posedge clk_i or negedge rstn_i) begin
         if(!rstn_i) begin
@@ -32,14 +38,14 @@ module SmartFridge (
             hold_counter <= 0;
             inactivity_counter <= 0;
         end else if(btn_lock_i && locked) begin
-            if(hold_counter == 300000000 - 1) begin
+            if(hold_counter == HOLD_LIMIT - 1) begin
                 hold_counter <= 0;
                 locked <= 0;
             end else begin
                 hold_counter <= hold_counter + 1;
             end
         end else if(!btn_lock_i && !locked && !any_btn) begin
-            if(inactivity_counter == 3000000000 - 1) begin
+            if(inactivity_counter == INACTIVITY_LIMIT - 1) begin
                 inactivity_counter <= 0;
                 locked <= 1;
             end else begin
@@ -91,13 +97,13 @@ module SmartFridge (
             custom_fridge_temp <= 8'd12;
             custom_freezer_temp <= -8'sd12;
         end else if(!locked) begin
-            if(custom_btn_fridge && btn_up_i && state == MODE_CUSTOM) begin
+            if(custom_btn_fridge_i && btn_up_i && state == MODE_CUSTOM) begin
                 custom_fridge_temp <= custom_fridge_temp + 1;
-            end else if(custom_btn_fridge && btn_down_i && state == MODE_CUSTOM) begin
+            end else if(custom_btn_fridge_i && btn_down_i && state == MODE_CUSTOM) begin
                 custom_fridge_temp <= custom_fridge_temp - 1;
-            end else if(custom_btn_freezer && btn_up_i && state == MODE_CUSTOM) begin
+            end else if(custom_btn_freezer_i && btn_up_i && state == MODE_CUSTOM) begin
                 custom_freezer_temp <= custom_freezer_temp + 1;
-            end else if(custom_btn_freezer && btn_down_i && state == MODE_CUSTOM) begin
+            end else if(custom_btn_freezer_i && btn_down_i && state == MODE_CUSTOM) begin
                 custom_freezer_temp <= custom_freezer_temp - 1;
             end
         end
@@ -107,28 +113,29 @@ module SmartFridge (
 
         case(state)
             MODE_STANDARD   : begin
-                fridge_temp = 8'd4;
-                freezer_temp = -8'sd18;
+                fridge_temp_o = 8'd4;
+                freezer_temp_o = -8'sd18;
             end
             MODE_FV         : begin
-                fridge_temp = 8'd2;
-                freezer_temp = -8'sd18;
+                fridge_temp_o = 8'd2;
+                freezer_temp_o = -8'sd18;
             end
             MODE_VACATION   : begin
-                fridge_temp = 8'd12;
-                freezer_temp = -8'sd12;
+                fridge_temp_o = 8'd12;
+                freezer_temp_o = -8'sd12;
             end
             MODE_CUSTOM     : begin
-                fridge_temp = custom_fridge_temp;
-                freezer_temp = custom_freezer_temp;
+                fridge_temp_o = custom_fridge_temp;
+                freezer_temp_o = custom_freezer_temp;
             end
             default         : begin
-                fridge_temp = 8'd12;
-                freezer_temp = -8'sd12;
+                fridge_temp_o = 8'd12;
+                freezer_temp_o = -8'sd12;
             end
         endcase
     end
 
-    assign any_btn = btn_up_i | btn_down_i | btn_mode_i | btn_water_i | btn_lock_i | custom_btn_fridge | custom_btn_freezer;
+    assign any_btn = btn_up_i | btn_down_i | btn_mode_i | btn_water_i | btn_lock_i | custom_btn_fridge_i | custom_btn_freezer_i;
+    assign water_o = btn_water_i & !locked;
 
 endmodule
