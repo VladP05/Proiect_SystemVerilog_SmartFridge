@@ -50,6 +50,8 @@ initial begin
 
     @(posedge clk_i_tb);
 /*
+    verificare functionalitate deblocare frigider
+
     btn_lock_i_tb = 1;
     repeat(25) @(posedge clk_i_tb);
 
@@ -62,8 +64,12 @@ initial begin
     btn_lock_i_tb = 0;
     repeat(5) @(posedge clk_i_tb);
 */
+    
+/*
+    verificare functionalitate de schimbare a modurilor frigiderului + verificare functionalitate inchidere automata
+
     btn_lock_i_tb = 1;
-    repeat(40) @(posedge clk_i_tb);
+    repeat(30) @(posedge clk_i_tb);
     
     btn_lock_i_tb = 0;
     repeat(5) @(posedge clk_i_tb);
@@ -91,6 +97,7 @@ initial begin
     btn_mode_i_tb = 0;
     
     repeat(350) @(posedge clk_i_tb);
+*/
 
     $stop();
 

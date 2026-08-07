@@ -13,10 +13,14 @@ module SmartFridge #(
     input   logic           btn_lock_i,
     input   logic           custom_btn_fridge_i,
     input   logic           custom_btn_freezer_i,
+    input   logic           open_fridge_i,
+    input   logic           open_freezer_i,
 
     output  logic   [7:0]   fridge_temp_o,
     output  logic   [7:0]   freezer_temp_o,
-    output  logic           water_o       
+    output  logic           water_o    
+    output  logic           fridge_led_o;
+    output  logic           freezer_led_o;
 );
 
     localparam MODE_STANDARD        = 2'b00;
@@ -31,8 +35,6 @@ module SmartFridge #(
     logic       [28:0]      hold_counter; //pt locked = 1
     logic       [31:0]      inactivity_counter; // pt locked = 0;
     logic                   any_btn;
-
-
 
     always_ff @(posedge clk_i or negedge rstn_i) begin
         if(!rstn_i) begin
@@ -139,5 +141,7 @@ module SmartFridge #(
 
     assign any_btn = btn_up_i | btn_down_i | btn_mode_i | btn_water_i | btn_lock_i | custom_btn_fridge_i | custom_btn_freezer_i;
     assign water_o = btn_water_i & !locked;
+    assign fridge_led_o = open_fridge_i;
+    assign freezer_led_o = open_freezer_i;
 
 endmodule
