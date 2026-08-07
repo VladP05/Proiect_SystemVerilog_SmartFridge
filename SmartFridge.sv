@@ -18,9 +18,9 @@ module SmartFridge #(
 
     output  logic   [7:0]   fridge_temp_o,
     output  logic   [7:0]   freezer_temp_o,
-    output  logic           water_o    
-    output  logic           fridge_led_o;
-    output  logic           freezer_led_o;
+    output  logic           water_o,
+    output  logic           fridge_led_o,
+    output  logic           freezer_led_o
 );
 
     localparam MODE_STANDARD        = 2'b00;
