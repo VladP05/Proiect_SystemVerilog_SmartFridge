@@ -19,7 +19,7 @@ class SmartFridge_seq_item extends uvm_sequence_item;
     bit                 fridge_led_o;
     bit                 freezer_led_o;
 
-    function new(string name = "SmartFridge_seq_item");
+    function new(string name);
         super.new(name);
     endfunction
 
