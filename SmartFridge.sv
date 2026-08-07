@@ -1,6 +1,8 @@
+`timescale 1ns / 1ps
+
 module SmartFridge #(
-    parameter int HOLD_LIMIT        = 300000000,
-    parameter int INACTIVITY_LIMIT  = 3000000000
+    parameter int       HOLD_LIMIT              = 32'd300000000,
+    parameter longint   INACTIVITY_LIMIT        = 64'd3000000000
 )(
     input   logic           clk_i, //100MHz = 10ns
     input   logic           rstn_i,
