@@ -57,7 +57,7 @@ module SmartFridge #(
         end
     end
 
-    always_ff @(posedge clk_i, negedge rstn_i) begin
+    always_ff @(posedge clk_i or negedge rstn_i) begin
         if(!rstn_i) begin
             state <= MODE_STANDARD;
         end else if(!locked) begin
