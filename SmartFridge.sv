@@ -140,7 +140,7 @@ module SmartFridge #(
     end
 
     assign any_btn = btn_up_i | btn_down_i | btn_mode_i | btn_water_i | btn_lock_i | custom_btn_fridge_i | custom_btn_freezer_i;
-    assign water_o = btn_water_i & !locked;
+    assign water_o = btn_water_i & !locked & !open_fridge_i;
     assign fridge_led_o = open_fridge_i;
     assign freezer_led_o = open_freezer_i;
 
