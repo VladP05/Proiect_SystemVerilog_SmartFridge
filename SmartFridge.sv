@@ -35,6 +35,12 @@ module SmartFridge #(
     logic       [28:0]      hold_counter; //pt locked = 1
     logic       [31:0]      inactivity_counter; // pt locked = 0;
     logic                   any_btn;
+    logic                   prev_btn_mode_i;
+    logic                   apasare_noua_mode;
+    logic                   prev_btn_up_i;
+    logic                   apasare_noua_temp_up;
+    logic                   prev_btn_down_i;
+    logic                   apasare_noua_temp_down;
 
     always_ff @(posedge clk_i or negedge rstn_i) begin
         if(!rstn_i) begin
@@ -69,26 +75,34 @@ module SmartFridge #(
         end
     end
 
+    always_ff @(posedge clk_i or negedge rstn_i) begin
+        if(!rstn_i) begin
+            prev_btn_mode_i <= 0;
+        end else begin
+            prev_btn_mode_i <= btn_mode_i;
+        end
+    end
+
     always_comb begin
         next_state = state;
         case(state)
             MODE_STANDARD   : begin
-                if(btn_mode_i) begin
+                if(apasare_noua_mode) begin
                     next_state = MODE_FV;
                 end
             end
             MODE_FV         : begin
-                if(btn_mode_i) begin
+                if(apasare_noua_mode) begin
                     next_state = MODE_VACATION;
                 end
             end
             MODE_VACATION   : begin
-                if( btn_mode_i) begin
+                if(apasare_noua_mode) begin
                     next_state = MODE_CUSTOM;
                 end
             end
             MODE_CUSTOM     : begin
-                if(btn_mode_i) begin
+                if(apasare_noua_mode) begin
                     next_state = MODE_STANDARD;
                 end
             end
@@ -98,16 +112,32 @@ module SmartFridge #(
 
     always_ff @(posedge clk_i or negedge rstn_i) begin
         if(!rstn_i) begin
+            prev_btn_up_i <= 0;
+        end else begin
+            prev_btn_up_i <= btn_up_i;
+        end
+    end
+
+    always_ff @(posedge clk_i or negedge rstn_i) begin
+        if(!rstn_i) begin
+            prev_btn_down_i <= 0;
+        end else begin
+            prev_btn_down_i <= btn_down_i;
+        end
+    end   
+
+    always_ff @(posedge clk_i or negedge rstn_i) begin
+        if(!rstn_i) begin
             custom_fridge_temp <= 8'd12;
             custom_freezer_temp <= -8'sd12;
         end else if(!locked) begin
-            if(custom_btn_fridge_i && btn_up_i && state == MODE_CUSTOM) begin
+            if(custom_btn_fridge_i && apasare_noua_temp_up && state == MODE_CUSTOM && custom_fridge_temp < 8'd15) begin
                 custom_fridge_temp <= custom_fridge_temp + 1;
-            end else if(custom_btn_fridge_i && btn_down_i && state == MODE_CUSTOM) begin
+            end else if(custom_btn_fridge_i && apasare_noua_temp_down && state == MODE_CUSTOM && custom_fridge_temp > 8'd2) begin
                 custom_fridge_temp <= custom_fridge_temp - 1;
-            end else if(custom_btn_freezer_i && btn_up_i && state == MODE_CUSTOM) begin
+            end else if(custom_btn_freezer_i && apasare_noua_temp_up && state == MODE_CUSTOM && custom_freezer_temp < -8'sd4) begin
                 custom_freezer_temp <= custom_freezer_temp + 1;
-            end else if(custom_btn_freezer_i && btn_down_i && state == MODE_CUSTOM) begin
+            end else if(custom_btn_freezer_i && apasare_noua_temp_down && state == MODE_CUSTOM && custom_freezer_temp > -8'sd22) begin
                 custom_freezer_temp <= custom_freezer_temp - 1;
             end
         end
@@ -143,5 +173,8 @@ module SmartFridge #(
     assign water_o = btn_water_i & !locked & !open_fridge_i;
     assign fridge_led_o = open_fridge_i;
     assign freezer_led_o = open_freezer_i;
+    assign apasare_noua_mode = btn_mode_i & !prev_btn_mode_i;
+    assign apasare_noua_temp_up = btn_up_i & !prev_btn_up_i;
+    assign apasare_noua_temp_down = btn_down_i & !prev_btn_down_i;
 
 endmodule
