@@ -1,9 +1,9 @@
 class SmartFridge_monitor extends uvm_monitor;
+    `uvm_component_utils(SmartFridge_monitor)
+    
     virtual SmartFridge_interface vif;
 
     uvm_analysis_port #(SmartFridge_seq_item) item_collected_port;
-
-    `uvm_component_utils(SmartFridge_monitor)
 
     function new(string name, uvm_component parent);
         super.new(name, parent);

@@ -131,7 +131,7 @@ module SmartFridge #(
             custom_fridge_temp <= 8'd12;
             custom_freezer_temp <= -8'sd12;
         end else if(!locked) begin
-            if(custom_btn_fridge_i && apasare_noua_temp_up && state == MODE_CUSTOM && custom_fridge_temp < 8'd15) begin
+            if(custom_btn_fridge_i && apasare_noua_temp_up && state == MODE_CUSTOM && custom_fridge_temp < 8'd16) begin
                 custom_fridge_temp <= custom_fridge_temp + 1;
             end else if(custom_btn_fridge_i && apasare_noua_temp_down && state == MODE_CUSTOM && custom_fridge_temp > 8'd2) begin
                 custom_fridge_temp <= custom_fridge_temp - 1;
