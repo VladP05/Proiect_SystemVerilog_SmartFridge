@@ -12,7 +12,7 @@ interface SmartFridge_interface(
     logic               custom_btn_freezer_i;
     logic               open_fridge_i;
     logic               open_freezer_i;
-    
+
     logic   [7:0]       fridge_temp_o;
     logic   [7:0]       freezer_temp_o;
     logic               water_o;

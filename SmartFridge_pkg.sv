@@ -12,6 +12,7 @@ package SmartFridge_pkg;
     `include "SmartFridge_monitor.svh"
     `include "SmartFridge_agent.svh"
     `include "SmartFridge_scoreboard.svh"
+    `include "SmartFridge_coverage_collector.svh"
     `include "SmartFridge_env.svh"
     `include "SmartFridge_base_test.svh"
     `include "SmartFridge_unlock_test.svh"
