@@ -1,7 +1,7 @@
 class SmartFridge_water_sequence extends uvm_sequence #(SmartFridge_seq_item);
     `uvm_object_utils(SmartFridge_water_sequence)
     
-    function new(string name);
+    function new(string name = "SmartFridge_water_sequence");
         super.new(name);
     endfunction
 

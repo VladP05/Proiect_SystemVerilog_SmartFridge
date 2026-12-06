@@ -1,7 +1,7 @@
 class SmartFridge_unlock_sequence extends uvm_sequence #(SmartFridge_seq_item);
     `uvm_object_utils(SmartFridge_unlock_sequence)
     
-    function new(string name);
+    function new(string name = "SmartFridge_unlock_sequence");
         super.new(name);
     endfunction
 

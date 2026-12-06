@@ -19,16 +19,12 @@ class SmartFridge_seq_item extends uvm_sequence_item;
     bit                 fridge_led_o;
     bit                 freezer_led_o;
 
-    function new(string name);
+    function new(string name = "SmartFridge_seq_item");
         super.new(name);
     endfunction
 
     constraint up_or_down_c{
         btn_up_i + btn_down_i <= 1;
-    };
-
-    constraint open_c{
-        btn_water_i + open_fridge_i <= 1;
     };
 
     constraint press_duration_c{

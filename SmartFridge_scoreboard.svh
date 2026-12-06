@@ -17,10 +17,10 @@ class SmartFridge_scoreboard extends uvm_scoreboard;
     int inactivity_cnt              = 0;
 
     typedef enum bit [1:0]{
-        MODE_STANDARD       = 2'b00; 
-        MODE_FV             = 2'b01;
-        MODE_VACATION       = 2'b10;
-        MODE_CUSTOM         = 2'b11;
+        MODE_STANDARD       = 2'b00,
+        MODE_FV             = 2'b01,
+        MODE_VACATION       = 2'b10,
+        MODE_CUSTOM         = 2'b11
     } mode;
 
     mode current_mode = MODE_STANDARD;
@@ -36,19 +36,19 @@ class SmartFridge_scoreboard extends uvm_scoreboard;
 
     virtual function void write(SmartFridge_seq_item pkt);
 
-        $display("SCB :: packet received, starting analysis!");
-
         bit mode_pulse                  = pkt.btn_mode_i & !prev_btn_mode_i;
         bit temp_up_pulse               = pkt.btn_up_i & !prev_btn_up_i;
         bit temp_down_pulse             = pkt.btn_down_i & !prev_btn_down_i ;
-
         bit any_button                  = pkt.btn_up_i | pkt.btn_down_i | pkt.btn_mode_i | pkt.btn_water_i | 
                                           pkt.btn_lock_i | pkt.custom_btn_fridge_i | pkt.custom_btn_freezer_i;
+        bit next_is_locked              = is_locked;
+        
+        $display("SCB :: packet received, starting analysis!");
 
         if(pkt.btn_lock_i) begin
             lock_cnt++;
             if(lock_cnt == 30) begin
-                is_locked = ~is_locked;
+                next_is_locked = ~is_locked;
                 lock_cnt = 0;
             end
         end else begin
@@ -143,7 +143,8 @@ class SmartFridge_scoreboard extends uvm_scoreboard;
         prev_btn_mode_i = pkt.btn_mode_i;
         prev_btn_up_i = pkt.btn_up_i;
         prev_btn_down_i = pkt.btn_down_i;
-
+        is_locked = next_is_locked;
+        
     endfunction : write
 
 endclass
