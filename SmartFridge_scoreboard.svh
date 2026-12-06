@@ -42,6 +42,9 @@ class SmartFridge_scoreboard extends uvm_scoreboard;
         bit any_button                  = pkt.btn_up_i | pkt.btn_down_i | pkt.btn_mode_i | pkt.btn_water_i | 
                                           pkt.btn_lock_i | pkt.custom_btn_fridge_i | pkt.custom_btn_freezer_i;
         bit next_is_locked              = is_locked;
+        mode next_mode                  = current_mode;
+        byte next_fridge_temp           = manual_fridge_temp;
+        byte next_freezer_temp          = manual_freezer_temp;
         
         $display("SCB :: packet received, starting analysis!");
 
@@ -58,7 +61,7 @@ class SmartFridge_scoreboard extends uvm_scoreboard;
         if(!any_button & !is_locked) begin
             inactivity_cnt++;
             if(inactivity_cnt == 300) begin
-                is_locked = 1;
+                next_is_locked = 1;
                 inactivity_cnt = 0;
             end
         end else begin
@@ -68,23 +71,23 @@ class SmartFridge_scoreboard extends uvm_scoreboard;
         if(!is_locked && mode_pulse) begin
             
             case (current_mode)
-                MODE_STANDARD   : current_mode = MODE_FV; 
-                MODE_FV         : current_mode = MODE_VACATION;
-                MODE_VACATION   : current_mode = MODE_CUSTOM;
-                MODE_CUSTOM     : current_mode = MODE_STANDARD;
-                default         : current_mode = MODE_STANDARD;
+                MODE_STANDARD   : next_mode = MODE_FV; 
+                MODE_FV         : next_mode = MODE_VACATION;
+                MODE_VACATION   : next_mode = MODE_CUSTOM;
+                MODE_CUSTOM     : next_mode = MODE_STANDARD;
+                default         : next_mode = MODE_STANDARD;
             endcase
 
         end
 
         if(!is_locked && current_mode == MODE_CUSTOM && temp_up_pulse && pkt.custom_btn_fridge_i && manual_fridge_temp < 16) begin
-            manual_fridge_temp++;
+            next_fridge_temp++;
         end else if(!is_locked && current_mode == MODE_CUSTOM && temp_down_pulse && pkt.custom_btn_fridge_i && manual_fridge_temp > 2) begin
-            manual_fridge_temp--;
+            next_fridge_temp--;
         end else if(!is_locked && current_mode == MODE_CUSTOM && temp_up_pulse && pkt.custom_btn_freezer_i && manual_freezer_temp < -4) begin
-            manual_freezer_temp++;
+            next_freezer_temp++;
         end else if(!is_locked && current_mode == MODE_CUSTOM && temp_down_pulse && pkt.custom_btn_freezer_i && manual_freezer_temp > -22) begin
-            manual_freezer_temp--;
+            next_freezer_temp--;
         end
 
         case(current_mode)
@@ -144,6 +147,9 @@ class SmartFridge_scoreboard extends uvm_scoreboard;
         prev_btn_up_i = pkt.btn_up_i;
         prev_btn_down_i = pkt.btn_down_i;
         is_locked = next_is_locked;
+        current_mode = next_mode;
+        manual_fridge_temp = next_fridge_temp;
+        manual_freezer_temp = next_freezer_temp;
         
     endfunction : write
 

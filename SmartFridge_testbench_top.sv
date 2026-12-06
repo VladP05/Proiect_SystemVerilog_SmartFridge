@@ -48,7 +48,7 @@ module SmartFridge_testbench_top();
 
         uvm_config_db #(virtual SmartFridge_interface)::set(null, "*", "vif", SmartFridge_if);
 
-        run_test("SmartFridge_water_test");
+        run_test("SmartFridge_mode_test");
 
     end
 

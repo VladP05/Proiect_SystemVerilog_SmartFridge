@@ -22,15 +22,11 @@ class SmartFridge_monitor extends uvm_monitor;
     virtual task run_phase(uvm_phase phase);
         
         SmartFridge_seq_item smartfridge_seq_item;
-        bit any_btn;
         
         forever begin
             @(posedge vif.clk_i);
 
-            any_btn =   vif.btn_up_i || vif.btn_down_i || vif.btn_mode_i || vif.btn_water_i || vif.btn_lock_i ||
-                        vif.custom_btn_fridge_i || vif.custom_btn_freezer_i || vif.open_fridge_i || vif.open_freezer_i;
-
-            if(vif.rstn_i && any_btn) begin
+            if(vif.rstn_i) begin
                     
                     smartfridge_seq_item = SmartFridge_seq_item::type_id::create("smartfridge_seq_item");
 

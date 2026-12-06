@@ -6,6 +6,7 @@ package SmartFridge_pkg;
     `include "SmartFridge_seq_item.svh"
     `include "SmartFridge_unlock_sequence.svh"
     `include "SmartFridge_water_sequence.svh"
+    `include "SmartFridge_mode_sequence.svh"
     `include "SmartFridge_custom_temp_sequence.svh"
     `include "SmartFridge_sequencer.svh"
     `include "SmartFridge_driver.svh"
@@ -17,5 +18,6 @@ package SmartFridge_pkg;
     `include "SmartFridge_base_test.svh"
     `include "SmartFridge_unlock_test.svh"
     `include "SmartFridge_water_test.svh"
+    `include "SmartFridge_mode_test.svh"
 
 endpackage : SmartFridge_pkg
