@@ -40,7 +40,7 @@ The verification environment is built from scratch following standard UVM method
 
 ## How to Run (AMD Vivado)
 
-1. Open the project or add all `.sv` and `.svh` source files into a Vivado simulation fileset (`sim_1`), ensuring `SmartFridge_pkg.sv` is compiled before `SmartFridge_testbench_top.sv`.
+1. Open the project or add all `.sv` and `.svh` source files into a Vivado simulation fileset, ensuring `SmartFridge_pkg.sv` is compiled before `SmartFridge_testbench_top.sv`.
 2. Set `SmartFridge_testbench_top` as the simulation top module.
 3. Select the desired test in `SmartFridge_testbench_top.sv` (`run_test("SmartFridge_water_test")` or `run_test("SmartFridge_mode_test")`) or pass `+UVM_TESTNAME=<test_name>` in simulation options.
 4. Launch Behavioral Simulation and execute `run all` in the Tcl console to inspect the `--- UVM Report Summary ---`.
