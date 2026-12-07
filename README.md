@@ -33,8 +33,8 @@ The verification environment is built from scratch following standard UVM method
 | :--- | :--- | :--- |
 | `SmartFridge_water_test` | `SmartFridge_water_sequence` | Verifies water dispenser gating while locked, during the 30-cycle unlock hold sequence, after unlocking, and when the fridge door opens mid-dispense. |
 | `SmartFridge_mode_test` | `SmartFridge_mode_sequence` | Verifies full cycle transitions (`STANDARD` $\rightarrow$ `FV` $\rightarrow$ `VACATION` $\rightarrow$ `CUSTOM` $\rightarrow$ `STANDARD`) and checks compartment temperature updates. |
-| `SmartFridge_custom_temp_test` | `SmartFridge_custom_temp_sequence` | Verifies manual temperature increment/decrement and min/max clamping for both fridge and freezer in `CUSTOM` mode *(in progress)*. |
-| `SmartFridge_inactivity_test` | `SmartFridge_inactivity_sequence` | Verifies automatic panel re-locking after `INACTIVITY_LIMIT` idle clock cycles *(in progress)*. |
+| `SmartFridge_custom_temp_test` | `SmartFridge_custom_temp_sequence` | Verifies manual temperature increment/decrement and min/max clamping for both fridge and freezer in `CUSTOM` mode. |
+| `SmartFridge_inactivity_test` | `SmartFridge_inactivity_sequence` | Verifies automatic panel re-locking after `INACTIVITY_LIMIT` idle clock cycles. |
 
 ---
 

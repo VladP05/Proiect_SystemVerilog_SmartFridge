@@ -9,6 +9,7 @@ class SmartFridge_unlock_sequence extends uvm_sequence #(SmartFridge_seq_item);
         req = SmartFridge_seq_item::type_id::create("req");
         start_item(req);
         if(!req.randomize() with {
+            
             btn_lock_i              == 1;
             press_duration          == 34;
 

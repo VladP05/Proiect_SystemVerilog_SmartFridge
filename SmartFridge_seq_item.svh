@@ -28,7 +28,7 @@ class SmartFridge_seq_item extends uvm_sequence_item;
     };
 
     constraint press_duration_c{
-        press_duration inside {[1 : 35]};
+        press_duration inside {[1 : 500]};
     };
 
 endclass
